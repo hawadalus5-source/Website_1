@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile Manager</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#eef2f7;
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+border-radius:15px;
+padding:25px;
+box-shadow:0 0 20px rgba(0,0,0,.1);
+}
+
+h1{
+text-align:center;
+color:#2c3e50;
+margin-bottom:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,textarea,select{
+width:100%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+button{
+padding:12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin-top:10px;
+}
+
+.save{
+background:#27ae60;
+color:white;
+}
+
+.clear{
+background:#e74c3c;
+color:white;
+margin-left:10px;
+}
+
+.profile{
+text-align:center;
+margin-bottom:20px;
+}
+
+.profile img{
+width:140px;
+height:140px;
+border-radius:50%;
+border:4px solid #3498db;
+object-fit:cover;
+background:#ddd;
+}
+
+.preview{
+margin-top:30px;
+background:#f8f9fa;
+padding:20px;
+border-radius:10px;
+}
+
+.preview h2{
+color:#2980b9;
+margin-bottom:10px;
+}
+
+@media(max-width:700px){
+.grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎓 Student Information System</h1>
+
+<div class="profile">
+<img id="photo" src="https://via.placeholder.com/150">
+<br><br>
+<input type="file" id="image">
+</div>
+
+<div class="grid">
+
+<input id="name" placeholder="Full Name">
+
+<input id="age" type="number" placeholder="Age">
+
+<input id="grade" placeholder="Grade">
+
+<input id="section" placeholder="Section">
+
+<input id="birthday" type="date">
+
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input id="email" type="email" placeholder="Email">
+
+<input id="phone" placeholder="Phone Number">
+
+<input id="address" placeholder="Address">
+
+<input id="skills" placeholder="Skills">
+
+</div>
+
+<br>
+
+<input id="hobbies" placeholder="Hobbies">
+
+<br><br>
+
+<textarea id="bio" placeholder="Write your biography..."></textarea>
+
+<button class="save" onclick="saveData()">💾 Save</button>
+
+<button class="clear" onclick="clearData()">🗑 Clear</button>
+
+<div class="preview">
+
+<h2>Student Profile</h2>
+
+<p><b>Name:</b> <span id="pname"></span></p>
+
+<p><b>Age:</b> <span id="page"></span></p>
+
+<p><b>Grade:</b> <span id="pgrade"></span></p>
+
+<p><b>Section:</b> <span id="psection"></span></p>
+
+<p><b>Birthday:</b> <span id="pbirthday"></span></p>
+
+<p><b>Gender:</b> <span id="pgender"></span></p>
+
+<p><b>Email:</b> <span id="pemail"></span></p>
+
+<p><b>Phone:</b> <span id="pphone"></span></p>
+
+<p><b>Address:</b> <span id="paddress"></span></p>
+
+<p><b>Skills:</b> <span id="pskills"></span></p>
+
+<p><b>Hobbies:</b> <span id="phobbies"></span></p>
+
+<p><b>Biography:</b></p>
+
+<p id="pbio"></p>
+
+</div>
+
+</div>
+
+<script>
+
+const image=document.getElementById("image");
+const photo=document.getElementById("photo");
+
+image.addEventListener("change",function(){
+
+const file=this.files[0];
+
+if(file){
+
+const reader=new FileReader();
+
+reader.onload=function(e){
+
+photo.src=e.target.result;
+
+localStorage.setItem("photo",e.target.result);
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+function saveData(){
+
+const fields=["name","age","grade","section","birthday","gender","email","phone","address","skills","hobbies","bio"];
+
+fields.forEach(id=>{
+localStorage.setItem(id,document.getElementById(id).value);
+});
+
+loadData();
+
+alert("Student information saved!");
+
+}
+
+function loadData(){
+
+const fields=["name","age","grade","section","birthday","gender","email","phone","address","skills","hobbies","bio"];
+
+fields.forEach(id=>{
+
+let value=localStorage.getItem(id)||"";
+
+document.getElementById(id).value=value;
+
+document.getElementById("p"+id).innerHTML=value;
+
+});
+
+if(localStorage.getItem("photo")){
+photo.src=localStorage.getItem("photo");
+}
+
+}
+
+function clearData(){
+
+if(confirm("Delete all information?")){
+
+localStorage.clear();
+
+location.reload();
+
+}
+
+}
+
+loadData();
+
+</script>
+
+</body>
+                      </html>
